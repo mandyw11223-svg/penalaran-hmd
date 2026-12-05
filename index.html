@@ -1,73 +1,285 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Petualangan SpongeBob IPA</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divisi Penalaran — HMD Teknologi Pendidikan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div id="startScreen" class="screen">
-        <div class="panel start-panel">
-            <div class="logo">🌊 PETUALANGAN IPA 🌊</div>
-            <h1>Ekspedisi Bikini Bottom</h1>
-            <p>Bantu SpongeBob melewati 3 level, kumpulkan koin, dan jawab soal IPA!</p>
-            <div class="howto">
-                <span>⬅️➡️ Bergerak</span>
-                <span>⬆️ Lompat</span>
-                <span>🪙 Koin = Soal IPA</span>
-            </div>
-            <button id="startButton">▶ MULAI PETUALANGAN</button>
+<header class="navbar" id="navbar">
+  <div class="container navbar-container">
+    <a href="#beranda" class="brand">
+      <div class="brand-badge">TEP</div>
+      <div class="brand-text"><span class="brand-title">DIVISI PENALARAN</span><span class="brand-subtitle">HMD Teknologi Pendidikan • PSDM Akademik Mahasiswa Teknologi Pendidikan</span></div>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka Menu"><i data-lucide="menu"></i></button>
+    <nav class="nav-menu" id="navMenu">
+      <a href="#beranda" class="nav-link">Beranda</a>
+      <a href="#tentang" class="nav-link">Tentang Divisi</a>
+      <a href="#profil" class="nav-link">Profil</a>
+      <a href="#proker" class="nav-link">Program Kerja</a>
+      <a href="#agenda" class="nav-link">Agenda</a>
+      <a href="#layanan" class="nav-link">Layanan</a>
+      <a href="#kontak" class="btn btn-primary btn-sm">Hubungi Kami</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="view on" id="beranda">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill"><span class="dot"></span><span>PSDM AKADEMIK • LEARNING &amp; DEVELOPMENT (L&amp;D)</span></div>
+        <h1 class="hero-title">HMD TEP FIP UM,<br><span>DIVISI PENALARAN</span></h1>
+        <p class="hero-desc">Selamat datang di laman resmi <strong>Divisi Penalaran HMD Teknologi Pendidikan</strong>. Wadah pengembangan sumber daya mahasiswa di bidang keterampilan dan keilmuan melalui ranah <strong>Analisis, Pendidikan, Pengembangan, dan Pelatihan (A3P)</strong>.</p>
+        <div class="hero-actions">
+          <a href="#tentang" class="btn btn-white">Kenalan Lebih Dekat</a>
+          <a href="#proker" class="btn btn-outline-white">Lihat Program Kerja</a>
         </div>
+        <div class="hero-metrics">
+          <div class="metric-item"><strong>A3P</strong><span>Analisis, Pendidikan, Pengembangan, Pelatihan</span></div>
+          <div class="metric-divider"></div>
+          <div class="metric-item"><strong>L&amp;D &amp; QC</strong><span>Learning Development &amp; Quality Control Internal</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-frame">
+          <img src="assets/img/hero-team.svg" alt="Pengurus Divisi Penalaran HMD Teknologi Pendidikan">
+          <div class="hero-floating-badge"><i data-lucide="award"></i><div><strong>PSDM Akademik</strong><span>Kritis • Analitis • Bertanggung Jawab</span></div></div>
+        </div>
+      </div>
     </div>
-
-    <header class="topbar">
-        <div class="brand">🧽 PETUALANGAN IPA</div>
-        <div class="hud">
-            <div>❤️ <b id="lives">3</b></div>
-            <div>🪙 <b id="coins">0</b>/<b id="coinTarget">4</b></div>
-            <div>⭐ <b id="score">0</b></div>
-            <div>🌊 Level <b id="level">1</b>/3</div>
-        </div>
-    </header>
-
-    <main class="game-shell">
-        <canvas id="gameCanvas" width="1000" height="560"></canvas>
-
-        <div id="quizOverlay" class="overlay hidden">
-            <div class="quiz-card">
-                <div class="quiz-tag">🧠 MISI IPA</div>
-                <div class="progress" id="quizProgress"></div>
-                <h2 id="question"></h2>
-                <div id="answers" class="answers"></div>
-                <div id="feedback"></div>
-            </div>
-        </div>
-
-        <div id="pauseOverlay" class="overlay hidden">
-            <div class="pause-card">
-                <h2>⏸️ Game Dijeda</h2>
-                <p>Tekan <b>P</b> untuk melanjutkan.</p>
-            </div>
-        </div>
-
-        <div id="finishOverlay" class="overlay hidden">
-            <div class="finish-card">
-                <div class="big-icon" id="finishIcon">🎉</div>
-                <h2 id="finishTitle"></h2>
-                <p id="finishText"></p>
-                <button id="restartButton">🔄 MAIN LAGI</button>
-            </div>
-        </div>
-    </main>
-
-    <div class="tips">
-        <span>A / ← : kiri</span>
-        <span>D / → : kanan</span>
-        <span>W / ↑ / Spasi : lompat</span>
-        <span>P : pause</span>
+  </section>
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">JELAJAHI</span>
+        <h2 class="section-title">Mau lihat apa dulu?</h2>
+        <p class="section-subtitle">Pilih halaman untuk mengenal Divisi Penalaran lebih jauh.</p>
+      </div>
+      <div class="pillar-grid" style="margin-bottom:0">
+        <a href="#tentang" class="pillar-card menu-card"><span class="pillar-label">TENTANG</span><h4>Tentang Divisi</h4><p>Visi, misi, tujuan, esensi, dan tupoksi Divisi Penalaran.</p></a>
+        <a href="#profil" class="pillar-card menu-card"><span class="pillar-label">PROFIL</span><h4>Demisioner dan Anggota Aktif</h4><p>Pengurus Divisi Penalaran dari periode lalu dan periode ini.</p></a>
+        <a href="#proker" class="pillar-card menu-card"><span class="pillar-label">PROKER</span><h4>Program Kerja</h4><p>LX, Share On TEP, Upgrading, dan Quality Control internal.</p></a>
+        <a href="#agenda" class="pillar-card menu-card"><span class="pillar-label">AGENDA</span><h4>Agenda Divisi</h4><p>Jadwal kegiatan dari Februari sampai Desember.</p></a>
+        <a href="#layanan" class="pillar-card menu-card"><span class="pillar-label">LAYANAN</span><h4>Layanan</h4><p>Info magang, info lomba, dan penjaringan mahasiswa serta dosen.</p></a>
+        <a href="#kontak" class="pillar-card menu-card"><span class="pillar-label">KONTAK</span><h4>Hubungi Kami</h4><p>Email, Instagram, dan sekretariat HMD Teknologi Pendidikan.</p></a>
+      </div>
     </div>
+  </section>
+</div>
 
-    <script src="game.js"></script>
+<section class="view section section-light" id="tentang">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">01. TENTANG</span>
+      <h2 class="section-title">Tentang Divisi Penalaran</h2>
+      <p class="section-subtitle">Mengenal peran strategis Divisi Penalaran sebagai motor penggerak kualitas akademik dan kontrol mutu internal HMD Teknologi Pendidikan.</p>
+    </div>
+    <div class="about-top-grid">
+      <div class="info-box primary-border">
+        <div class="info-box-icon"><i data-lucide="eye"></i></div>
+        <h3>Visi HMD</h3>
+        <p>Terwujudnya HMD TEP UM sebagai ruang pengembangan <strong>aspirasi</strong> yang terbuka dan <strong>komunikatif</strong> untuk mendorong berkembangnya <strong>inovasi</strong> mahasiswa dengan berlandaskan Tri Dharma Perguruan Tinggi.</p>
+      </div>
+      <div class="info-box accent-border">
+        <div class="info-box-icon"><i data-lucide="flag"></i></div>
+        <h3>Misi HMD</h3>
+        <ol class="misi">
+          <li>Menyelenggarakan program kerja, agenda, dan layanan yang dikembangkan dengan inovasi melalui kolaborasi komponen Departemen Teknologi Pendidikan.</li>
+          <li>Mewujudkan pelayanan organisasi yang profesional dan responsif dalam mendukung kebutuhan akademik serta non-akademik mahasiswa departemen teknologi pendidikan.</li>
+          <li>Memperkuat sistem komunikasi yang terbuka antar komponen departemen teknologi pendidikan.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="about-top-grid">
+      <div class="info-box primary-border">
+        <div class="info-box-icon"><i data-lucide="book-open-check"></i></div>
+        <h3>Pengertian Divisi</h3>
+        <p>Divisi yang bergerak pada <strong>Pengembangan Sumber Daya Manusia (PSDM) di bidang Akademik</strong> dengan ranah utama <strong>Analisis, Pendidikan, Pengembangan, dan Pelatihan (A3P)</strong> bagi mahasiswa Teknologi Pendidikan.</p>
+      </div>
+      <div class="info-box accent-border">
+        <div class="info-box-icon"><i data-lucide="target"></i></div>
+        <h3>Tujuan Strategis</h3>
+        <p>Divisi Penalaran bersama komponen departemen bertujuan <strong>meningkatkan kualitas sumber daya mahasiswa Teknologi Pendidikan</strong> dalam bidang keterampilan dan keilmuan melalui penguatan kemampuan menganalisis, merumuskan, dan mengevaluasi gagasan secara kritis serta bertanggung jawab dalam kegiatan pendidikan, pengembangan, dan pelatihan.</p>
+      </div>
+    </div>
+    <div class="pillar-grid">
+      <div class="pillar-card"><span class="pillar-label">ESENSI UMUM</span><h4>PSDM Akademik</h4><p>Pengembangan Sumber Daya Mahasiswa di bidang akademik.</p></div>
+      <div class="pillar-card"><span class="pillar-label">ESENSI KHUSUS</span><h4>Quality Control (Internal)</h4><p>Kontrol mutu untuk program dan kegiatan internal HMD Teknologi Pendidikan.</p></div>
+      <div class="pillar-card"><span class="pillar-label">ARAH GERAK</span><h4>L&amp;D &amp; QC Internal HMD</h4><p>Pengembangan Mahasiswa Teknologi Pendidikan dalam ranah akademik (<em>Learning &amp; Development</em>), serta QC untuk internal HMD.</p></div>
+    </div>
+    <div class="tupoksi-banner">
+      <div class="tupoksi-text">
+        <span class="badge-soft">TUGAS POKOK &amp; FUNGSI (TUPOKSI)</span>
+        <h3>Peran Learning &amp; Development (L&amp;D)</h3>
+        <p>Divisi Penalaran berperan sebagai <strong>Learning and Development (L&amp;D)</strong> dalam pengembangan sumber daya mahasiswa Teknologi Pendidikan di bidang akademik, dengan melaksanakan fungsi analisis, pendidikan, pengembangan, serta pelatihan melalui pengolahan keilmuan guna membentuk keterampilan mahasiswa yang mampu berpikir kritis, aktif berpendapat, dan bertanggung jawab secara akademik.</p>
+      </div>
+      <div class="a3p-grid">
+        <div class="a3p-item"><span class="a3p-letter">A</span><strong>Analisis</strong><small>Kajian &amp; pemetaan kebutuhan akademik</small></div>
+        <div class="a3p-item"><span class="a3p-letter">P</span><strong>Pendidikan</strong><small>Edukasi &amp; literasi keilmuan TEP</small></div>
+        <div class="a3p-item"><span class="a3p-letter">P</span><strong>Pengembangan</strong><small>Inovasi potensi &amp; karya ilmiah</small></div>
+        <div class="a3p-item"><span class="a3p-letter">P</span><strong>Pelatihan</strong><small>Peningkatan keterampilan praktis</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view section" id="profil">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="section-tag">02. PENGURUS</span>
+        <h2 class="section-title">Profil</h2>
+        <p class="section-subtitle">Orang-orang di balik Divisi Penalaran.</p>
+      </div>
+      <div class="filter-group" id="tabButtons">
+        <button class="filter-btn active" data-tab="demisioner">Demisioner</button>
+        <button class="filter-btn" data-tab="aktif">Anggota Aktif</button>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-demisioner">
+      <h3>Demisioner</h3><p>Pengurus periode sebelumnya.</p>
+      <div class="tab-empty">Data demisioner belum diisi. Nama, jabatan, dan foto akan tampil di sini sebagai kartu.</div>
+    </div>
+    <div class="tab-panel" id="tab-aktif" hidden>
+      <h3>Anggota Aktif</h3><p>Pengurus Divisi Penalaran periode ini.</p>
+      <div class="tab-empty">Data anggota aktif belum diisi. Nama, jabatan, dan foto akan tampil di sini sebagai kartu.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view section" id="proker">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <span class="section-tag">03. KEGIATAN UNGGULAN</span>
+        <h2 class="section-title">Program Kerja (Proker)</h2>
+        <p class="section-subtitle">Implementasi nyata fungsi Analisis, Pendidikan, Pengembangan, dan Pelatihan (A3P).</p>
+      </div>
+    </div>
+    <div class="proker-grid">
+      <article class="proker-card">
+        <div class="proker-thumb"><img src="assets/img/proker-1.svg" alt="LX Seminar × Bootcamp"><span class="status-badge status-mendatang">Awal Oktober</span></div>
+        <div class="proker-body">
+          <span class="proker-category">Program Utama</span>
+          <h3>LX (LearningXperience): Seminar × Bootcamp</h3>
+          <p>Kegiatan offline dengan skala diperluas, baik cakupan nasional maupun jumlah peserta, bertema lokakarya.</p>
+          <button class="btn btn-dark btn-full open-modal" data-title="LX (LearningXperience): Seminar × Bootcamp" data-status="Awal Oktober" data-ranah="Awal Oktober" data-sasaran="Huda" data-desc="Dilaksanakan offline dengan skala diperluas, baik dari sisi cakupan nasional maupun jumlah peserta. Temanya lokakarya, yaitu kegiatan belajar kolaboratif yang menekankan partisipasi aktif peserta melalui diskusi, latihan, dan pemecahan masalah secara terarah, dipandu fasilitator atau narasumber yang kompeten. Menurut Cambridge Dictionary, workshop adalah “a meeting in which people discuss and show how to do a job or perform an activity, so that everyone can learn.”">Lihat Detail</button>
+        </div>
+      </article>
+      <article class="proker-card">
+        <div class="proker-thumb"><img src="assets/img/proker-2.svg" alt="Share On TEP"><span class="status-badge status-berjalan">Tiga Seri</span></div>
+        <div class="proker-body">
+          <span class="proker-category">Sosialisasi</span>
+          <h3>Share On TEP</h3>
+          <p>Sosialisasi lomba dan kegiatan akademik bagi mahasiswa, dalam tiga seri sepanjang periode.</p>
+          <button class="btn btn-dark btn-full open-modal" data-title="Share On TEP" data-status="Tiga Seri" data-ranah="Februari, April, dan November/Desember" data-sasaran="Faldy (#1 dan #2), Nabila (#3)" data-desc="#1 (Februari): sosialisasi lomba, termasuk LIDM. #2 (April): sosialisasi lomba FIP dan JIP, bersama bakmin. #3 (November/Desember): sosialisasi kegiatan akademik, misalnya MBKM, magang, dan KKN.">Lihat Detail</button>
+        </div>
+      </article>
+      <article class="proker-card">
+        <div class="proker-thumb"><img src="assets/img/proker-3.svg" alt="Upgrading"><span class="status-badge status-terlaksana">Oktober</span></div>
+        <div class="proker-body">
+          <span class="proker-category">Pengembangan Internal</span>
+          <h3>Upgrading</h3>
+          <p>Penguatan untuk PIC layanan internal. Upgrading #1 pada Oktober, Upgrading #2 bersifat tentatif.</p>
+          <button class="btn btn-dark btn-full open-modal" data-title="Upgrading" data-status="Oktober" data-ranah="Upgrading #1 pada Oktober, Upgrading #2 tentatif" data-sasaran="Dinda (#1), tentatif (#2)" data-desc="Upgrading #1 dilaksanakan setelah Share On TEP dan LX, untuk PIC layanan internal. Upgrading #2 bersifat tentatif atau opsional, tergantung permintaan.">Lihat Detail</button>
+        </div>
+      </article>
+      <article class="proker-card">
+        <div class="proker-thumb"><img src="assets/img/proker-4.svg" alt="Quality Control internal"><span class="status-badge status-berjalan">Internal</span></div>
+        <div class="proker-body">
+          <span class="proker-category">Quality Control</span>
+          <h3>Quality Control (QC) Internal HMD</h3>
+          <p>Rapor pengurus per proker oleh tiga orang QC, dibantu kadiv dan wakahim.</p>
+          <button class="btn btn-dark btn-full open-modal" data-title="Quality Control (QC) Internal HMD" data-status="Internal" data-ranah="Setelah proker dan sebelum evaluasi" data-sasaran="Arthan, Nabila, Dinda (dibantu kadiv dan wakahim)" data-desc="Rapor pengurus per proker, diusahakan dalam bentuk verbal. Instrumen dan indikator didiskusikan bersama pengurus baru, dan tidak transparan. Pembagian dan pengisian dilakukan setelah proker dan sebelum evaluasi; CO mendata siapa yang sudah mengisi. Hasil diberikan kepada pengurus paling lambat 10 hari setelah evaluasi.">Lihat Detail</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="view section section-light" id="agenda">
+  <div class="container split-layout">
+    <div class="split-col">
+      <div class="section-header-compact">
+        <span class="section-tag">04. JADWAL</span>
+        <h2 class="section-title">Agenda Divisi</h2>
+        <p class="section-subtitle">Urutan kegiatan dan agenda rutin sepanjang periode.</p>
+      </div>
+      <div class="agenda-list">
+        <div class="agenda-card"><div class="agenda-date"><span class="day">Setiap</span><span class="month">BULAN</span></div><div class="agenda-info"><h4>Info Lomba dan Info Magang</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Navis, Refaldy</p><p class="agenda-note">Dibagikan lewat IG, Saluran WA, TikTok, Telegram, dan FB.</p></div></div>
+        <div class="agenda-card"><div class="agenda-date accent"><span class="day">Feb</span><span class="month">’26</span></div><div class="agenda-info"><h4>Share On TEP #1</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Faldy</p><p class="agenda-note">Sosialisasi lomba, termasuk LIDM.</p></div></div>
+        <div class="agenda-card"><div class="agenda-date"><span class="day">Apr</span><span class="month">’26</span></div><div class="agenda-info"><h4>Share On TEP #2</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Faldy</p><p class="agenda-note">Sosialisasi lomba FIP dan JIP, bersama bakmin.</p></div></div>
+        <div class="agenda-card"><div class="agenda-date accent"><span class="day">Awal</span><span class="month">OKT</span></div><div class="agenda-info"><h4>LX (LearningXperience): Seminar × Bootcamp</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Huda</p><p class="agenda-note">Offline dan berskala nasional, bertema lokakarya.</p></div></div>
+        <div class="agenda-card"><div class="agenda-date"><span class="day">Okt</span><span class="month">’26</span></div><div class="agenda-info"><h4>Upgrading #1</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Dinda</p><p class="agenda-note">Untuk PIC layanan internal, setelah Share On TEP dan LX.</p></div></div>
+        <div class="agenda-card"><div class="agenda-date accent"><span class="day">Nov</span><span class="month">/ DES</span></div><div class="agenda-info"><h4>Share On TEP #3</h4><p class="agenda-meta"><i data-lucide="user"></i> PIC: Nabila</p><p class="agenda-note">Sosialisasi kegiatan akademik, misalnya MBKM, magang, dan KKN.</p></div></div>
+      </div>
+    </div>
+    <div class="split-col" id="layanan">
+      <div class="section-header-compact">
+        <span class="section-tag">05. AKSES MAHASISWA</span>
+        <h2 class="section-title">Layanan</h2>
+        <p class="section-subtitle">Layanan informasi untuk mahasiswa dan departemen Teknologi Pendidikan.</p>
+      </div>
+      <div class="layanan-grid">
+        <div class="layanan-card"><div class="layanan-icon"><i data-lucide="megaphone"></i></div><h4>Info Magang dan Info Lomba</h4><p>Dibagikan setiap bulan lewat IG, Saluran WA, TikTok, Telegram, dan FB.</p><p class="agenda-meta"><i data-lucide="user"></i> PIC: Navis, Refaldy</p></div>
+        <div class="layanan-card"><div class="layanan-icon"><i data-lucide="briefcase"></i></div><h4>Penjaringan Info Magang dan Kerja</h4><p>Info dari alumni dan senior angkatan 23 sampai 21 untuk membantu output karier mahasiswa. Disimpan di Google Drive dan diperbarui terus.</p><p class="agenda-meta"><i data-lucide="user"></i> PIC: Navis, Refaldy</p></div>
+        <div class="layanan-card"><div class="layanan-icon"><i data-lucide="users"></i></div><h4>Penjaringan Mahasiswa dan Dosen Lomba</h4><p>Berjalan selama periode kepengurusan.</p><p class="agenda-meta"><i data-lucide="user"></i> PIC: Kallista, Huda</p></div>
+        <div class="layanan-card"><div class="layanan-icon"><i data-lucide="graduation-cap"></i></div><h4>Informasi Kegiatan Akademik</h4><p>Informasi kegiatan akademik untuk mahasiswa departemen.</p><p class="agenda-meta"><i data-lucide="user"></i> PIC: Kallista, Huda</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" id="kontak">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand-footer"><div class="brand-badge">TEP</div><div><h3>DIVISI PENALARAN</h3><span>HMD Teknologi Pendidikan</span></div></div>
+      <p>PSDM Akademik — Mengembangkan sumber daya mahasiswa Teknologi Pendidikan melalui ranah Analisis, Pendidikan, Pengembangan, dan Pelatihan (A3P) serta Quality Control internal HMD.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Navigasi Cepat</h4>
+      <ul>
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang Divisi &amp; Tupoksi</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#proker">Program Kerja (A3P)</a></li>
+        <li><a href="#agenda">Agenda Divisi</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Hubungi Divisi Penalaran</h4>
+      <ul>
+        <li><i data-lucide="mail"></i> hmjtepfip@u,.ac.id</li>
+        <li><i data-lucide="instagram"></i> @hmdtep um</li>
+        <li><i data-lucide="map-pin"></i> Sekretariat HMD Teknologi Pendidikan D6 FIP UM Tribun Kiri</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><div class="container"><p>&copy; 2026 Divisi Penalaran — HMD Teknologi Pendidikan. All Rights Reserved.</p></div></div>
+</footer>
+
+<div class="modal-backdrop" id="prokerModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModal" aria-label="Tutup"><i data-lucide="x"></i></button>
+    <span class="modal-badge" id="modalStatus">Status</span>
+    <h3 id="modalTitle">Judul Program Kerja</h3>
+    <div class="modal-meta">
+      <p><strong>Waktu:</strong> <span id="modalRanah">-</span></p>
+      <p><strong>PIC:</strong> <span id="modalSasaran">-</span></p>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-footer"><button class="btn btn-dark" id="closeModalBtn">Tutup</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
